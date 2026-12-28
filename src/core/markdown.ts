@@ -21,6 +21,7 @@ import copyIcon from '@/images/icon_copy.svg'
 import className from '@/config/class-name'
 import Ele, { svg } from './ele'
 import { escapeHtml } from 'markdown-it/lib/common/utils'
+import { removeFrontmatter } from './frontmatter'
 
 type Plugins = { [p: string]: ((a: MdOptions) => any[]) | any[] }
 const PLUGINS: Plugins = {
@@ -105,12 +106,6 @@ function initRender({ config = {}, plugins = [...MD_PLUGINS] }: MdOptions) {
   }
 
   return md
-}
-
-// identify & filter frontmatter
-function removeFrontmatter(content: string): string {
-  const frontmatterRegex = /^---[\s\S]+?---\n/
-  return content.replace(frontmatterRegex, '')
 }
 
 interface MdRender {
